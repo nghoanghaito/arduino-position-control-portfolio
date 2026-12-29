@@ -1,8 +1,10 @@
 # Digital position control of a motor-driven lever arm
 
-At a target angle of 188°, adding measured-disturbance feedforward to PI control reduced mean absolute tracking error **from 9.39° to 5.71° (39.16%)** in two 10-second trials with sinusoidal disturbance.
+I programmed an Arduino Uno to hold a servo-driven lever arm at **188°**. I compared P, PI and PID controllers, then tested whether measuring the disturbance could help the arm stay closer to its target.
 
-![Angle over time for PI alone and PI with feedforward](results/disturbance-comparison.png)
+![My Arduino Uno, servo and lever arm alongside two measured traces. With feedforward, the mean absolute tracking error fell from 9.39° to 5.71°.](arduino-overview.png)
+
+In two 10-second trials with the same sinusoidal disturbance, feedforward reduced mean absolute tracking error **from 9.39° to 5.71° (39.16%)**. The figure shows the 1–10 s evaluation window. [View both full recordings including startup](results/disturbance-comparison.png).
 
 ## Experiment
 
@@ -22,7 +24,7 @@ With the tested gains, PI gave the lowest mean absolute error without injected d
 
 ## Reading the results
 
-The traces show the recorded startup response. For each run, the analysis retains the first record per sample index and averages the absolute difference between measured angle and target from 1 to 10 seconds inclusive. The percentage reduction uses the unrounded means. Feedforward reduced the oscillation amplitude, although periodic error remained. Each condition was tested once, so the comparison does not establish repeatability.
+The plots in [results](results/) include the startup response. For each run, the analysis retains the first record per sample index and averages the absolute difference between measured angle and target from 1 to 10 seconds inclusive. The percentage reduction uses the unrounded means. Feedforward reduced the oscillation amplitude, although periodic error remained. Each condition was tested once, so the comparison does not establish repeatability.
 
 ## Reproduce the analysis
 
